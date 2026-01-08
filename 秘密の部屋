@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>パスワード入力</title>
+
+<style>
+body {
+  background: #f3f4f6;
+  font-family: sans-serif;
+}
+
+.card {
+  width: 400px;
+  margin: 100px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.input-area {
+  position: relative;
+}
+
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  cursor: pointer;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>パスワードを入力してください</h2>
+
+  <div class="input-area">
+    <input type="password" id="pw">
+    <span class="eye" onclick="toggle()">👁</span>
+  </div>
+
+  <button onclick="check()">送信</button>
+  <div id="error" class="error"></div>
+</div>
+
+<script>
+const PASSWORD = "yukiarisu0331";  // ← ここが正解パスワード
+const SECRET_URL = "https://sites.google.com/d/1DRcDNzzYV5rTQDrLe9X6VJWGg3s3gIFu/p/1JkhNV5YjLHdccIC_i46zGBR2rQp7twQl/edit";
+
+function toggle() {
+  const pw = document.getElementById("pw");
+  pw.type = pw.type === "password" ? "text" : "password";
+}
+
+function check() {
+  const input = document.getElementById("pw").value;
+  if (input === PASSWORD) {
+    location.href = SECRET_URL;
+  } else {
+    document.getElementById("error").textContent =
+      "パスワードが違います";
+  }
+}
+</script>
+
+</body>
+</html>
